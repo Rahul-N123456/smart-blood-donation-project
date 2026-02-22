@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blood Donation System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <h1>🩸 DONATE BLOOD</h1>
+  <p>Save Lives. Be a Hero.</p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="hidden" style="text-align:center;padding:60px">
+  <h1>Blood Donation System</h1>
+  <br>
+  <button onclick="showRegister()">Register Donor</button>
+  <br><br>
+  <button onclick="showSearch()">Find Donors</button>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+  <header>
+    <h2 id="title">Register Donor</h2>
+  </header>
+
+  <div class="container">
+
+    <!-- REGISTER -->
+    <div id="registerSection" class="card slide-left">
+      <input id="name" placeholder="Name" />
+      <input id="bloodGroup" placeholder="Blood Group (A+, O-)" />
+      <input id="phone" placeholder="Phone Number" />
+      <button onclick="registerDonor()">Register</button>
+      <br><br>
+      <button onclick="goHome()">⬅ Back</button>
+    </div>
+
+    <!-- SEARCH -->
+    <div id="searchSection" class="card slide-right hidden">
+      <input id="searchBlood" placeholder="Blood Group" />
+      <button onclick="findDonors()">Search</button>
+
+      <div id="loader" class="loader hidden"></div>
+      <ul id="donorList"></ul>
+      <div id="map"></div>
+
+      <br>
+      <button onclick="goHome()">⬅ Back</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+  setTimeout(() => {
+    document.getElementById("splash").style.display = "none";
+    document.getElementById("home").classList.remove("hidden");
+  }, 2500);
+
+  function showRegister() {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    document.getElementById("registerSection").classList.remove("hidden");
+    document.getElementById("searchSection").classList.add("hidden");
+    document.getElementById("title").innerText = "Register Donor";
+  }
+
+  function showSearch() {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    document.getElementById("registerSection").classList.add("hidden");
+    document.getElementById("searchSection").classList.remove("hidden");
+    document.getElementById("title").innerText = "Find Donors";
+  }
+
+  function goHome() {
+    document.getElementById("app").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>

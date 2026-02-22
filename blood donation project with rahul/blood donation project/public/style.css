@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0e0e0e;
+  color: white;
+}
+
+/* SPLASH */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #c00000, #3b0000);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeOut 2.5s forwards;
+}
+
+#splash h1 {
+  font-size: 42px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* HEADER */
+header {
+  padding: 15px;
+  background: #8b0000;
+  text-align: center;
+}
+
+/* LAYOUT */
+.container {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.card {
+  width: 340px;
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(255,0,0,0.3);
+}
+
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  background: #c00000;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* LOADER */
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #555;
+  border-top: 4px solid red;
+  border-radius: 50%;
+  margin: 15px auto;
+  animation: spin 1s linear infinite;
+}
+
+/* LIST */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #2b2b2b;
+  margin: 6px 0;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* MAP */
+#map {
+  height: 300px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+/* HOME PAGE */
+.home {
+  height: 100vh;
+  background: radial-gradient(circle, #c00000, #200000);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-title {
+  font-size: 48px;
+  animation: pop 1.2s;
+}
+
+.home-sub {
+  opacity: 0.85;
+  margin-bottom: 30px;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.home-btn {
+  padding: 14px 28px;
+  background: red;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.home-btn.outline {
+  background: transparent;
+  border: 2px solid red;
+}
